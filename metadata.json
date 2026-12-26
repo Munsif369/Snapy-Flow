@@ -1,0 +1,6 @@
+{
+  "name": "SnapyFlow",
+  "description": "Fast, accurate AI video caption generator with live style studio, waveform timeline editor, translation, SRT/VTT/burned-in video export, and installable PWA support.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

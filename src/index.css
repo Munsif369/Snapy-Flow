@@ -1,0 +1,470 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-impact: "Anton", Impact, sans-serif;
+  --font-poppins: "Poppins", system-ui, sans-serif;
+  --font-oswald: "Oswald", Impact, sans-serif;
+}
+
+/* Crisp Light-First Editing App Palette (matched to user reference + SnapyFlow logo) */
+:root {
+  color-scheme: light;
+  --bg: #f8f9fc;
+  --surface: #ffffff;
+  --surface-alt: #f1f3f8;
+  --fg: #11131a;
+  --fg-muted: #5c6478;
+  --fg-subtle: #8891a5;
+  --border-soft: #eaedf3;
+  --border-divider: #eaeef4;
+  --neo-shadow-raised: 0 4px 20px -2px rgba(24, 32, 56, 0.06), 0 1px 3px rgba(24, 32, 56, 0.04);
+  --neo-shadow-sm: 0 2px 10px -2px rgba(24, 32, 56, 0.06), 0 1px 2px rgba(24, 32, 56, 0.03);
+  --neo-shadow-inset: inset 0 1px 3px rgba(24, 32, 56, 0.06);
+  --neo-shadow-inset-sm: inset 0 1px 2px rgba(24, 32, 56, 0.05);
+  --accent-pill-bg: #f3efff;
+  --accent-pill-border: #e1d6ff;
+  --accent-pill-fg: #7c3aed;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #0f1117;
+  --surface: #161922;
+  --surface-alt: #1d212d;
+  --fg: #f4f6fb;
+  --fg-muted: #98a2b8;
+  --fg-subtle: #6b7488;
+  --border-soft: rgba(255, 255, 255, 0.07);
+  --border-divider: rgba(255, 255, 255, 0.07);
+  --neo-shadow-raised: 0 8px 24px -4px rgba(0, 0, 0, 0.48), 0 1px 2px rgba(0, 0, 0, 0.3);
+  --neo-shadow-sm: 0 3px 10px -2px rgba(0, 0, 0, 0.4);
+  --neo-shadow-inset: inset 0 2px 5px rgba(0, 0, 0, 0.42);
+  --neo-shadow-inset-sm: inset 0 1px 3px rgba(0, 0, 0, 0.36);
+  --accent-pill-bg: rgba(124, 58, 237, 0.16);
+  --accent-pill-border: rgba(139, 92, 246, 0.32);
+  --accent-pill-fg: #c4b5fd;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  button,
+  a,
+  input,
+  textarea,
+  select {
+    font-family: inherit;
+  }
+}
+
+/* Clean Elevated Soft Cards */
+.neo-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--neo-shadow-raised);
+  transition: background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.neo-card-sm {
+  background-color: var(--surface);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--neo-shadow-sm);
+  transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease, transform 150ms ease;
+}
+
+.neo-card-sm:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: rgba(124, 58, 237, 0.25);
+}
+
+.neo-inset {
+  background-color: var(--surface-alt);
+  border: 1px solid var(--border-divider);
+  box-shadow: var(--neo-shadow-inset);
+}
+
+.neo-inset-sm {
+  background-color: var(--surface-alt);
+  border: 1px solid var(--border-divider);
+  box-shadow: var(--neo-shadow-inset-sm);
+}
+
+.neo-btn {
+  background-color: var(--surface);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--neo-shadow-sm);
+  color: var(--fg);
+  transition: transform 140ms ease, border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+}
+
+.neo-btn:hover:not(:disabled) {
+  border-color: rgba(124, 58, 237, 0.28);
+  color: #7c3aed;
+}
+
+.neo-btn:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+.accent-icon-btn {
+  background-color: var(--accent-pill-bg);
+  border: 1px solid var(--accent-pill-border);
+  color: var(--accent-pill-fg);
+  transition: transform 140ms ease, background-color 140ms ease;
+}
+
+.accent-icon-btn:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+/* SnapyFlow Signature Gradient (matches screenshot violet-blue CTA + logo cyan) */
+@keyframes gradient-ribbon {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.snapy-gradient-btn {
+  background: linear-gradient(100deg, #7c3aed 0%, #5b6cf9 52%, #3b82f6 100%);
+  background-size: 200% 200%;
+  animation: gradient-ribbon 6s ease infinite;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 20px -6px rgba(91, 108, 249, 0.48);
+  transition: transform 150ms ease, opacity 150ms ease, box-shadow 150ms ease;
+}
+
+.snapy-gradient-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px -6px rgba(91, 108, 249, 0.56);
+}
+
+.snapy-gradient-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.snapy-gradient-fill {
+  background: linear-gradient(110deg, #7c3aed 0%, #3b82f6 52%, #06b6d4 100%);
+  background-size: 200% 200%;
+  animation: gradient-ribbon 6s ease infinite;
+}
+
+.brand-gradient-text {
+  background: linear-gradient(105deg, #8b5cf6 0%, #4f6bff 48%, #06b6d4 100%);
+  background-size: 200% 200%;
+  animation: gradient-ribbon 7s ease infinite;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.snapy-top-accent {
+  background: linear-gradient(90deg, #7c3aed, #3b82f6, #06b6d4, #7c3aed);
+  background-size: 220% 100%;
+  animation: gradient-ribbon 8s linear infinite;
+}
+
+/* =====================================================================
+   Trending Kinetic Caption Animations (IG-Edits-inspired, original)
+   All animations mirror 1:1 with exporters.ts Canvas rendering
+   ===================================================================== */
+@keyframes cap-cue-slide {
+  0% { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.96); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes cap-word-pop {
+  0% { transform: scale(0.84); opacity: 0.7; }
+  65% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1.06); opacity: 1; }
+}
+
+@keyframes cap-word-bounce {
+  0% { transform: scale(0.88) translateY(8px); }
+  50% { transform: scale(1.12) translateY(-4px); }
+  75% { transform: scale(1.03) translateY(1px); }
+  100% { transform: scale(1.05) translateY(0); }
+}
+
+@keyframes cap-word-blur-in {
+  0% { opacity: 0.2; filter: blur(6px); transform: scale(0.94); }
+  100% { opacity: 1; filter: blur(0px); transform: scale(1); }
+}
+
+@keyframes cap-word-flip {
+  0% { opacity: 0; transform: perspective(260px) rotateX(-75deg) translateY(4px); }
+  65% { opacity: 1; transform: perspective(260px) rotateX(10deg); }
+  100% { opacity: 1; transform: perspective(260px) rotateX(0deg); }
+}
+
+@keyframes cap-word-tilt-l {
+  0% { transform: scale(0.84) rotate(-8deg); }
+  65% { transform: scale(1.1) rotate(-3deg); }
+  100% { transform: scale(1.06) rotate(-2.5deg); }
+}
+
+@keyframes cap-word-tilt-r {
+  0% { transform: scale(0.84) rotate(8deg); }
+  65% { transform: scale(1.1) rotate(3deg); }
+  100% { transform: scale(1.06) rotate(2.5deg); }
+}
+
+@keyframes cap-word-box-in {
+  0% { transform: scale(0.86); opacity: 0.8; }
+  60% { transform: scale(1.05); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes cap-underline-sweep {
+  0% { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
+
+@keyframes cap-cursor-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.cap-animate-slide {
+  animation: cap-cue-slide 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cap-word-pop {
+  display: inline-block;
+  animation: cap-word-pop 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.cap-word-bounce {
+  display: inline-block;
+  animation: cap-word-bounce 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.cap-word-blur {
+  display: inline-block;
+  animation: cap-word-blur-in 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.cap-word-flip {
+  display: inline-block;
+  transform-origin: 50% 80%;
+  animation: cap-word-flip 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.cap-word-tilt-l {
+  display: inline-block;
+  animation: cap-word-tilt-l 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.cap-word-tilt-r {
+  display: inline-block;
+  animation: cap-word-tilt-r 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.cap-word-box {
+  display: inline-block;
+  animation: cap-word-box-in 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.cap-underline-bar {
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  bottom: -0.06em;
+  height: 0.14em;
+  border-radius: 999px;
+  transform-origin: left center;
+  animation: cap-underline-sweep 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.cap-typewriter-cursor {
+  display: inline-block;
+  width: 0.08em;
+  height: 0.9em;
+  margin-left: 0.06em;
+  vertical-align: -0.08em;
+  border-radius: 2px;
+  animation: cap-cursor-blink 650ms step-end infinite;
+}
+
+@keyframes panel-enter {
+  0% { opacity: 0; transform: translate3d(0, 8px, 0); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.animate-panel-in {
+  animation: panel-enter 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Range Slider */
+input[type="range"].studio-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background-color: var(--surface-alt);
+  border: 1px solid var(--border-divider);
+  outline: none;
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #7c3aed, #3b82f6);
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(91, 108, 249, 0.4);
+  cursor: pointer;
+  transition: transform 140ms ease;
+}
+
+input[type="range"].studio-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].studio-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #7c3aed, #3b82f6);
+  border: 2px solid #ffffff;
+  cursor: pointer;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 112, 138, 0.25);
+  border-radius: 999px;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@keyframes sheet-up {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-sheet-up {
+  animation: sheet-up 210ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes card-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-stagger-1 {
+  animation: card-rise 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-stagger-2 {
+  animation: card-rise 320ms 45ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-stagger-3 {
+  animation: card-rise 360ms 90ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes dock-indicator-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, 0, 0) scaleX(0.4);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0) scaleX(1);
+  }
+}
+
+.animate-dock-indicator {
+  animation: dock-indicator-in 190ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes progress-shimmer {
+  0% { background-position: -160% 0; }
+  100% { background-position: 160% 0; }
+}
+
+.progress-shimmer {
+  background-image: linear-gradient(
+    90deg,
+    #7c3aed 0%,
+    #4f6bff 32%,
+    #38bdf8 50%,
+    #4f6bff 68%,
+    #7c3aed 100%
+  );
+  background-size: 220% 100%;
+  animation: progress-shimmer 1.8s linear infinite;
+}
+
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 2px solid rgba(124, 58, 237, 0.55);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snapy-gradient-btn,
+  .snapy-gradient-fill,
+  .brand-gradient-text,
+  .snapy-top-accent,
+  .cap-animate-slide,
+  .cap-word-pop,
+  .cap-word-bounce,
+  .cap-word-blur,
+  .cap-word-flip,
+  .cap-word-tilt-l,
+  .cap-word-tilt-r,
+  .cap-word-box,
+  .cap-underline-bar,
+  .cap-typewriter-cursor,
+  .animate-panel-in,
+  .animate-sheet-up,
+  .animate-stagger-1,
+  .animate-stagger-2,
+  .animate-stagger-3,
+  .animate-dock-indicator,
+  .progress-shimmer {
+    animation: none !important;
+  }
+}
